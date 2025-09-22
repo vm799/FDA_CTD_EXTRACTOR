@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/ctd-per-document.schema.json",
+  "title": "CTD Per-Document Extraction",
+  "type": "object",
+  "required": ["document_id", "document_title", "source_url", "document_type", "module_payloads", "extraction_meta"],
+  "properties": {
+    "document_id": { "type": "string" },
+    "document_title": { "type": "string" },
+    "source_url": { "type": "string" },
+    "document_type": { "type": "string" },
+    "module_payloads": {
+      "type": "object",
+      "required": ["M1", "M2", "M3", "M4", "M5"],
+      "properties": {
+        "M1": { "type": "object" },
+        "M2": { "type": "object" },
+        "M3": { "type": "object" },
+        "M4": { "type": "object" },
+        "M5": { "type": "object" }
+      }
+    },
+    "extraction_meta": {
+      "type": "object",
+      "required": ["version", "model"],
+      "properties": {
+        "version": { "type": "string" },
+        "model": { "type": "string" }
+      }
+    }
+  }
+}
